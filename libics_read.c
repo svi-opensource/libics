@@ -1,7 +1,7 @@
 /*
  * libics: Image Cytometry Standard file reading and writing.
  *
- * Copyright 2015-2019, 2025:
+ * Copyright 2015-2019, 2025, 2026:
  *   Scientific Volume Imaging Holding B.V.
  *   Hilversum, The Netherlands.
  *   https://www.svi.nl
@@ -719,24 +719,26 @@ Ics_Error IcsReadIcs(Ics_Header *icsStruct,
                                 while (ptr != NULL && i < ICS_MAX_LAMBDA) {
                                     if (idx1 && idx2) {
                                         detID = atoi(idx1);
-                                        switch (idx2[0]) {
-                                            case 'X':
-                                                icsStruct->
-                                                    detectorOffset[i++][detID][0]
-                                                    = atof(ptr);
-                                                break;
-                                            case 'Y':
-                                                icsStruct->
-                                                    detectorOffset[i++][detID][1]
-                                                    = atof(ptr);
-                                                break;
-                                            case 'Z':
-                                                icsStruct->
-                                                    detectorOffset[i++][detID][2]
-                                                    = atof(ptr);
-                                                break;
-                                            default:
-                                                break;
+                                        if (detID >= 0 && detID < ICS_MAX_DETECT) {
+                                            switch (idx2[0]) {
+                                                case 'X':
+                                                    icsStruct->
+                                                        detectorOffset[i++][detID][0]
+                                                        = atof(ptr);
+                                                    break;
+                                                case 'Y':
+                                                    icsStruct->
+                                                        detectorOffset[i++][detID][1]
+                                                        = atof(ptr);
+                                                    break;
+                                                case 'Z':
+                                                    icsStruct->
+                                                        detectorOffset[i++][detID][2]
+                                                        = atof(ptr);
+                                                    break;
+                                                default:
+                                                    break;
+                                            }
                                         }
                                         ptr = STRTOK(NULL, seps);
                                     } else {
@@ -749,8 +751,10 @@ Ics_Error IcsReadIcs(Ics_Header *icsStruct,
                                 while (ptr != NULL && i < ICS_MAX_LAMBDA) {
                                     if (idx1) {
                                         detID = atoi(idx1);
-                                        icsStruct->detectorSensitivity[i++][detID]
-                                            = atof(ptr);
+                                        if (detID >= 0 && detID < ICS_MAX_DETECT) {
+                                            icsStruct->detectorSensitivity[i++][detID]
+                                                = atof(ptr);
+                                        }
                                         ptr = STRTOK(NULL, seps);
                                     } else {
                                         error = IcsErr_MissSensorSubSubCatIndex;
@@ -764,8 +768,10 @@ Ics_Error IcsReadIcs(Ics_Header *icsStruct,
                                        detector radius. */
                                     while (ptr != NULL && i < ICS_MAX_LAMBDA) {
                                         detID = atoi(idx1);
-                                        icsStruct->detectorRadius[i++][detID]
-                                            = atof(ptr);
+                                        if (detID >= 0 && detID < ICS_MAX_DETECT) {
+                                            icsStruct->detectorRadius[i++][detID]
+                                                = atof(ptr);
+                                        }
                                         ptr = STRTOK(NULL, seps);
                                     }
                                 } else {

@@ -171,6 +171,9 @@ Which ultimately is based upon stuff written by:
 
    HISTORY
 =============
+version 1.7.2
+   - Prevent potential out-of-bounds write in IcsReadIcs.
+
 version 1.7.1
    - Fix the state of the ICS_SENSOR_EXCITATION_BEAM_FILL not being correctly
      read.
